@@ -51,6 +51,43 @@ ion-header ion-toolbar {
   color: #222222;
 }
 
+/* Home Header Overrides */
+ion-header.home-header {
+  --background: #ffffff;
+  background: #ffffff;
+}
+
+ion-header.home-header ion-toolbar {
+  --border-width: 0 0 1px 0;
+  --min-height: 48px;
+}
+
+ion-header.home-header ion-title {
+  --title-text-align: center;
+  color: #222222;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.toolbar-spacer {
+  width: 44px;
+  height: 44px;
+}
+
+.settings-btn {
+  --color: #222222;
+  color: #222222;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  margin: 0;
+
+  ion-icon {
+    font-size: 26px;
+    color: #222222;
+  }
+}
+
 ion-content {
   --background: var(--home-gradient);
 }

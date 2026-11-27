@@ -1,7 +1,12 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, ModalController, Platform } from '@ionic/angular';
+import { ModalController, Platform } from '@ionic/angular';
+import {
+  IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent,
+  IonList, IonItemGroup, IonItemDivider, IonLabel, IonRadioGroup, IonItem,
+  IonRadio, IonIcon, IonToggle, IonRange, IonNote, IonRippleEffect
+} from '@ionic/angular/standalone';
 import { SettingsService, DifficultyOption } from '../services/settings.service';
 import { ScoresService } from '../services/scores.service';
 import { AppInfoService } from '../services/app-info.service';
@@ -16,7 +21,12 @@ import { ThemeService, ThemeOption } from '../services/theme.service';
   templateUrl: './settings.page.html',
   styleUrls: ['./settings.page.scss'],
   standalone: true,
-  imports: [IonicModule, CommonModule, FormsModule],
+  imports: [
+    CommonModule, FormsModule,
+    IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent,
+    IonList, IonItemGroup, IonItemDivider, IonLabel, IonRadioGroup, IonItem,
+    IonRadio, IonIcon, IonToggle, IonRange, IonNote, IonRippleEffect
+  ],
 })
 export class SettingsPage implements OnInit, OnDestroy {
   options: ThemeOption[] = this.themeService.getThemeOptions();

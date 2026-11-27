@@ -1,7 +1,16 @@
 import {Component, ElementRef, ViewChild, AfterViewInit, OnDestroy} from '@angular/core';
 import {GameService} from '../services/game.service';
 import {Router} from '@angular/router';
-import {IonicModule, GestureController, Gesture} from '@ionic/angular';
+import {GestureController, Gesture} from '@ionic/angular';
+import {
+  IonHeader,
+  IonToolbar,
+  IonButtons,
+  IonTitle,
+  IonButton,
+  IonIcon,
+  IonContent
+} from '@ionic/angular/standalone';
 import {CommonModule} from '@angular/common';
 import {ScoreEntry} from '../services/storage.service';
 import {ScoresService} from '../services/scores.service';
@@ -14,7 +23,16 @@ import {App} from "@capacitor/app";
   standalone: true,
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonicModule, CommonModule],
+  imports: [
+    CommonModule,
+    IonHeader,
+    IonToolbar,
+    IonButtons,
+    IonTitle,
+    IonButton,
+    IonIcon,
+    IonContent
+  ],
 })
 export class HomePage implements AfterViewInit, OnDestroy {
   @ViewChild('nextCanvas', {static: true}) nextCanvasRef!: ElementRef<HTMLCanvasElement>;

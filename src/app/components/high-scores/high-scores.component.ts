@@ -1,5 +1,9 @@
 import { Component, Input } from '@angular/core';
-import { AlertController, ModalController, IonicModule } from '@ionic/angular';
+import { AlertController, ModalController } from '@ionic/angular';
+import {
+  IonHeader, IonToolbar, IonButtons, IonButton, IonIcon, IonTitle,
+  IonContent, IonList, IonItem, IonLabel, IonNote
+} from '@ionic/angular/standalone';
 import { CommonModule } from '@angular/common';
 import { ScoreEntry } from 'src/app/services/storage.service';
 import { ScoresService } from 'src/app/services/scores.service';
@@ -9,7 +13,11 @@ import { ScoresService } from 'src/app/services/scores.service';
   templateUrl: './high-scores.component.html',
   styleUrls: ['./high-scores.component.scss'],
   standalone: true,
-  imports: [IonicModule, CommonModule],
+  imports: [
+    CommonModule,
+    IonHeader, IonToolbar, IonButtons, IonButton, IonIcon, IonTitle,
+    IonContent, IonList, IonItem, IonLabel, IonNote
+  ],
 })
 export class HighScoresComponent {
   @Input() scores: ScoreEntry[] = [];
