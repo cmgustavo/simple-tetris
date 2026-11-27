@@ -1,28 +1,97 @@
-/* For the high scores modal or list item */
+:host {
+  --background: #ffffff;
+  background: #ffffff;
+  display: block;
+  height: 100%;
+}
+
+ion-header ion-toolbar {
+  --background: #ffffff;
+  --color: #222222;
+  --border-color: rgba(0, 0, 0, 0.06);
+  --border-width: 0 0 1px 0;
+  background: #ffffff;
+  color: #222222;
+}
+
+ion-header ion-title {
+  color: #222222;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.toolbar-spacer {
+  width: 44px;
+}
+
+ion-content {
+  --background: #ffffff;
+  background: #ffffff;
+  color: #222222;
+}
+
+.scores-list {
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+
+  ion-item {
+    --background: #f8f9fa;
+  }
+}
+
 .score-label {
   display: flex;
   align-items: center;
-  gap: 15px; /* space between rank and score */
+  gap: 15px;
 }
 
 .rank {
-  font-size: 1.8rem;   /* bigger font for rank */
+  font-size: 1.8rem;
   font-weight: bold;
-  color: var(--ion-color-primary);
+  color: var(--ion-color-primary, #5e92fa);
   line-height: 1;
 }
 
 .score {
   font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--ion-text-color);
+  font-weight: 600;
+  color: #222222;
 }
 
 .gold {
-  color: gold;
-  text-shadow: 0 0 4px rgba(255, 215, 0, 0.6);
+  color: #ffb300;
 }
 
 .datetime {
-  font-size: .8rem;
+  font-size: 0.8rem;
+}
+
+.clear-scores-container {
+  margin-top: 24px;
+  padding: 0 4px;
+}
+
+.empty-scores {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  text-align: center;
+  color: #666666;
+
+  ion-icon {
+    font-size: 56px;
+    margin-bottom: 12px;
+    color: #999999;
+  }
+
+  p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+    color: #444444;
+  }
 }

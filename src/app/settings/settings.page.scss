@@ -1,2 +1,61 @@
-/* src/app/pages/settings/settings.page.scss */
+ion-header {
+  --background: #ffffff;
+  background: #ffffff;
+}
 
+ion-header ion-toolbar {
+  --background: #ffffff;
+  --color: #222222;
+  --border-color: rgba(0, 0, 0, 0.06);
+  --border-width: 0 0 1px 0;
+  --min-height: 48px;
+  background: #ffffff;
+}
+
+ion-header ion-title {
+  --title-text-align: center;
+  color: #222222;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.toolbar-spacer {
+  width: 44px;
+  height: 44px;
+}
+
+ion-content {
+  ion-list {
+    background: transparent;
+    padding-top: 0;
+    padding-bottom: 24px;
+  }
+
+  ion-item-group {
+    background: transparent;
+    margin-bottom: 12px;
+  }
+
+  ion-item-divider {
+    --background: transparent;
+    background: transparent;
+    --color: #222222;
+    font-weight: 700;
+    font-size: 1.1rem;
+    backdrop-filter: none;
+  }
+
+  ion-item {
+    --background: rgba(255, 255, 255, 0.3);
+    --background-hover: rgba(255, 255, 255, 0.85);
+    --background-activated: rgba(255, 255, 255, 0.95);
+    --border-color: rgba(0, 0, 0, 0.06);
+    border-radius: 0;
+    margin: 1px 0;
+  }
+
+  ion-list-header {
+    --color: #444;
+  }
+}

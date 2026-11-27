@@ -5,13 +5,13 @@ const config: CapacitorConfig = {
   appName: 'Tetris Simple',
   webDir: 'www',
   android: {
-    adjustMarginsForEdgeToEdge: 'auto',
+    adjustMarginsForEdgeToEdge: 'disable',
   },
   plugins: {
     StatusBar: {
-      overlaysWebView: false,
+      overlaysWebView: true,
       style: 'LIGHT',
-      backgroundColor: '#ffffff',
+      backgroundColor: '#00000000',
     },
   },
 };

@@ -3,20 +3,20 @@
     <ion-buttons slot="start">
       <ion-back-button default-href="#/home"></ion-back-button>
     </ion-buttons>
-    <ion-title>Settings</ion-title>
+    <ion-title class="ion-text-center">Settings</ion-title>
+    <ion-buttons slot="end">
+      <div class="toolbar-spacer"></div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content [class]="(themeService.themeClass$ | async)">
   <ion-list>
     <!-- Theme -->
     <ion-item-group>
       <ion-item-divider>
         <ion-label>Theme</ion-label>
       </ion-item-divider>
-      <ion-list-header>
-        <ion-label>Background</ion-label>
-      </ion-list-header>
 
       <!-- Bind to current theme; update on change -->
       <ion-radio-group
@@ -24,11 +24,12 @@
         (ionChange)="onThemeChange($event)"
       >
         <ion-item *ngFor="let t of options"
+                  button="true"
                   [detail]="false"
                   (click)="selectTheme(t.id)">
           <ion-radio slot="start" [value]="t.id"></ion-radio>
           <ion-label>{{ t.name }}</ion-label>
-          <div class="theme-swatch" slot="end" [style.background-image]="t.preview"></div>
+          <div class="theme-swatch" slot="end" [style.background]="t.preview"></div>
         </ion-item>
       </ion-radio-group>
     </ion-item-group>
@@ -39,12 +40,8 @@
         <ion-label>Scores</ion-label>
       </ion-item-divider>
 
-      <ion-item (click)="openHighScores()">
+      <ion-item button="true" [detail]="true" (click)="openHighScores()">
         <ion-label>View High Scores</ion-label>
-      </ion-item>
-
-      <ion-item (click)="confirmClearScores()">
-        <ion-label color="danger">Clear High Scores</ion-label>
       </ion-item>
     </ion-item-group>
 
@@ -54,22 +51,12 @@
         <ion-label>About</ion-label>
       </ion-item-divider>
 
-      <ion-item>
+      <ion-item button="true" [detail]="true" (click)="openVersionModal()">
         <ion-label>Version</ion-label>
         <ion-note slot="end">
           {{ appVersion }}
         </ion-note>
       </ion-item>
-
-      <ion-item>
-        <ion-label>
-          <h2>Credits</h2>
-          <p>
-            Built with Ionic & Angular. Game concept inspired by classic falling-block puzzles.
-          </p>
-        </ion-label>
-      </ion-item>
     </ion-item-group>
   </ion-list>
-
 </ion-content>

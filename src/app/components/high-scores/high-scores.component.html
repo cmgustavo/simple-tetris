@@ -1,29 +1,46 @@
-<ion-header translucent>
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>Top 10 Scores</ion-title>
-    <ion-buttons slot="end">
+    <ion-buttons slot="start">
       <ion-button (click)="close()">
-        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
       </ion-button>
-
+    </ion-buttons>
+    <ion-title class="ion-text-center">High Scores</ion-title>
+    <ion-buttons slot="end">
+      <ion-button *ngIf="scores && scores.length > 0" (click)="confirmClearScores()" color="danger">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+      <div *ngIf="!scores || scores.length === 0" class="toolbar-spacer"></div>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-list *ngIf="scores.length > 0; else noScores">
-    <ion-item *ngFor="let entry of scores; let i = index">
-      <ion-label class="score-label">
-        <span [class.gold]="i === 0" class="rank">{{ i + 1 }}</span>
-        <span class="score">{{ entry.score }}</span>
-      </ion-label>
-      <ion-note slot="end" class="datetime">
-        {{ entry.date | date: 'short' }}
-      </ion-note>
-    </ion-item>
-  </ion-list>
+<ion-content class="ion-padding-vertical">
+  <ng-container *ngIf="scores && scores.length > 0; else noScores">
+    <ion-list lines="inset" class="scores-list">
+      <ion-item *ngFor="let entry of scores; let i = index">
+        <ion-label class="score-label">
+          <span [class.gold]="i === 0" class="rank">{{ i + 1 }}</span>
+          <span class="score">{{ entry.score }}</span>
+        </ion-label>
+        <ion-note slot="end" class="datetime">
+          {{ entry.date | date: 'short' }}
+        </ion-note>
+      </ion-item>
+    </ion-list>
+
+    <div class="clear-scores-container">
+      <ion-button expand="block" fill="clear" color="danger" (click)="confirmClearScores()">
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Clear High Scores
+      </ion-button>
+    </div>
+  </ng-container>
 
   <ng-template #noScores>
-    <ion-text>No scores yet</ion-text>
+    <div class="empty-scores">
+      <ion-icon name="game-controller-outline"></ion-icon>
+      <p>Play something!</p>
+    </div>
   </ng-template>
 </ion-content>

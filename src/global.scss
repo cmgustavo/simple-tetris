@@ -27,19 +27,45 @@
 
 /* Custom CSS for Ionic components */
 
+html,
+body,
+ion-app,
+.ion-page {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--home-gradient, linear-gradient(165deg, #B5EAD7 0%, #A3C4F3 100%));
+}
+
 ion-item {
   --transition: none;
 }
 
-/* Ensure header toolbars and icons are always clearly visible on Android & Web */
+/* Fixed clean header background */
+ion-header,
 ion-header ion-toolbar {
-  --background: #fdfdfd;
-  --color: #222222;
-  --padding-top: 0px;
+  --background: #ffffff !important;
+  --border-color: rgba(0, 0, 0, 0.06) !important;
+  background: #ffffff !important;
   color: #222222;
 }
 
+ion-content {
+  --background: var(--home-gradient);
+}
+
+ion-modal {
+  --background: #ffffff;
+  --ion-background-color: #ffffff;
+}
+
+ion-modal ion-content {
+  --background: #ffffff;
+}
+
 ion-header ion-title {
+  --title-text-align: center;
   color: #222222;
   font-weight: 600;
   text-align: center;
@@ -63,7 +89,48 @@ ion-header ion-icon {
 :root {
   --ion-font-size-base: 16px; /* Base font size */
   /* Used by Home page to paint ion-content background */
-  --home-gradient: none;
+  --home-gradient: linear-gradient(165deg, #B5EAD7 0%, #A3C4F3 100%);
+}
+
+/* Theme Background Gradients for html/body/ion-content */
+html.theme-aurora-mint,
+body.theme-aurora-mint,
+ion-content.theme-aurora-mint,
+.theme-aurora-mint {
+  --home-gradient: linear-gradient(165deg, #B5EAD7 0%, #A3C4F3 100%);
+  --background: linear-gradient(165deg, #B5EAD7 0%, #A3C4F3 100%);
+}
+
+html.theme-peachy-sky,
+body.theme-peachy-sky,
+ion-content.theme-peachy-sky,
+.theme-peachy-sky {
+  --home-gradient: linear-gradient(165deg, #FFDAC1 0%, #A3C4F3 100%);
+  --background: linear-gradient(165deg, #FFDAC1 0%, #A3C4F3 100%);
+}
+
+html.theme-lavender-breeze,
+body.theme-lavender-breeze,
+ion-content.theme-lavender-breeze,
+.theme-lavender-breeze {
+  --home-gradient: linear-gradient(165deg, #CBAACB 0%, #B5EAD7 100%);
+  --background: linear-gradient(165deg, #CBAACB 0%, #B5EAD7 100%);
+}
+
+html.theme-sea-foam,
+body.theme-sea-foam,
+ion-content.theme-sea-foam,
+.theme-sea-foam {
+  --home-gradient: linear-gradient(165deg, #E2F0CB 0%, #B5EAD7 100%);
+  --background: linear-gradient(165deg, #E2F0CB 0%, #B5EAD7 100%);
+}
+
+html.theme-sunset-sorbet,
+body.theme-sunset-sorbet,
+ion-content.theme-sunset-sorbet,
+.theme-sunset-sorbet {
+  --home-gradient: linear-gradient(165deg, #FFB3C6 0%, #FFD6A5 100%);
+  --background: linear-gradient(165deg, #FFB3C6 0%, #FFD6A5 100%);
 }
 
 /* Optional tiny preview swatches in Settings list */

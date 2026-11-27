@@ -24,6 +24,7 @@ const STORAGE_KEY = 'app_theme_id';
 export class ThemeService {
 
   constructor() {
+    this.applyCssVariables(this.themes[0].id);
   }
 
   // Five pastel gradient themes
@@ -87,6 +88,7 @@ export class ThemeService {
   async setTheme(id: ThemeId) {
     const theme = this.themes.find(t => t.id === id);
     if (!theme) return;
+    if (this._currentThemeId$.value === id) return;
     this._currentThemeId$.next(theme.id);
     this._themeClass$.next(theme.className);
     await Preferences.set({ key: STORAGE_KEY, value: id });
@@ -98,11 +100,23 @@ export class ThemeService {
     return this.themes;
   }
 
-  /** Map theme → CSS variable (used only by Home screen) */
+  /** Map theme → CSS variable & apply class to document body/root */
   private applyCssVariables(id: ThemeId) {
     const root = document.documentElement;
+    const body = document.body;
+
+    // Remove any previously applied theme classes
+    for (const t of this.themes) {
+      root.classList.remove(t.className);
+      if (body) body.classList.remove(t.className);
+    }
+
+    const currentTheme = this.themes.find(t => t.id === id) ?? this.themes[0];
+    root.classList.add(currentTheme.className);
+    if (body) body.classList.add(currentTheme.className);
+
     // Default fallback
-    let gradient = 'none';
+    let gradient = currentTheme.preview;
 
     switch (id) {
       case 'aurora-mint':
@@ -122,7 +136,11 @@ export class ThemeService {
         break;
     }
 
-    // This variable will be read by the Home page only
     root.style.setProperty('--home-gradient', gradient);
+    root.style.setProperty('--background', gradient);
+    if (body) {
+      body.style.setProperty('--home-gradient', gradient);
+      body.style.setProperty('--background', gradient);
+    }
   }
 }

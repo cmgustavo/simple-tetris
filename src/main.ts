@@ -14,7 +14,10 @@ import {
   playOutline,
   reloadOutline,
   settingsOutline,
-  closeOutline
+  closeOutline,
+  gameControllerOutline,
+  informationCircleOutline,
+  trophyOutline
 } from 'ionicons/icons';
 
 addIcons({
@@ -28,7 +31,10 @@ addIcons({
   'play-outline': playOutline,
   'reload-outline': reloadOutline,
   'settings-outline': settingsOutline,
-  'close-outline': closeOutline
+  'close-outline': closeOutline,
+  'game-controller-outline': gameControllerOutline,
+  'information-circle-outline': informationCircleOutline,
+  'trophy-outline': trophyOutline
 });
 
 import { routes } from './app/app.routes';

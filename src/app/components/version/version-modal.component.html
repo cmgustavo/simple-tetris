@@ -1,0 +1,37 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Version</ion-title>
+    <ion-buttons slot="end">
+      <div class="toolbar-spacer"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding-vertical">
+  <div class="version-container">
+    <div class="app-icon-badge">
+      <ion-icon name="game-controller-outline"></ion-icon>
+    </div>
+    <h2>Simple Tetris</h2>
+
+    <ion-list lines="full" class="version-details">
+      <ion-item>
+        <ion-label>Version</ion-label>
+        <ion-note slot="end">{{ version }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Build</ion-label>
+        <ion-note slot="end">8</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Platform</ion-label>
+        <ion-note slot="end">Android / Web</ion-note>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

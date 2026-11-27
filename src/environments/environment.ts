@@ -4,7 +4,8 @@
 
 export const environment = {
   production: false,
-  appVersion: '2.0.5',
+  appVersion: '2.0.6',
+  buildCode: '9',
 };
 
 /*

@@ -23,8 +23,9 @@ export class AppComponent {
     try {
       if (Capacitor.isNativePlatform()) {
         await ScreenOrientation.lock({ orientation: 'portrait' });
-        await StatusBar.setOverlaysWebView({overlay: false});
-        await StatusBar.setStyle({style: Style.Light});
+        await StatusBar.setOverlaysWebView({ overlay: false });
+        await StatusBar.setBackgroundColor({ color: '#ffffff' });
+        await StatusBar.setStyle({ style: Style.Light });
       }
       await this.themeService.init();
     } catch (e) {

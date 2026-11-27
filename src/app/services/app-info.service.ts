@@ -12,4 +12,8 @@ export class AppInfoService {
   getVersion() {
     return environment.appVersion ?? '0.0.0';
   }
+
+  getBuildCode() {
+    return environment.buildCode ?? '0';
+  }
 }

@@ -1,0 +1,79 @@
+:host {
+  --background: #ffffff;
+  background: #ffffff;
+  display: block;
+  height: 100%;
+}
+
+ion-header ion-toolbar {
+  --background: #ffffff;
+  --color: #222222;
+  --border-color: rgba(0, 0, 0, 0.06);
+  --border-width: 0 0 1px 0;
+  background: #ffffff;
+  color: #222222;
+}
+
+ion-header ion-title {
+  color: #222222;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.toolbar-spacer {
+  width: 44px;
+}
+
+ion-content {
+  --background: #ffffff;
+  background: #ffffff;
+  color: #222222;
+}
+
+.version-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .app-icon-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #5e92fa, #a3c4f3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(94, 146, 250, 0.3);
+
+    ion-icon {
+      font-size: 36px;
+      color: #ffffff;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #222222;
+  }
+
+  .version-subtitle {
+    margin: 4px 0 16px 0;
+    font-size: 0.95rem;
+    color: #666666;
+  }
+
+  .version-details {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+
+    ion-item {
+      --background: #f8f9fa;
+    }
+  }
+}
